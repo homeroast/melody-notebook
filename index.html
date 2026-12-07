@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10243a">
+  <meta name="description" content="A pocket notebook for capturing melodies in standard music notation.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <title>Melody Notebook</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Melody Notebook home"><span class="brand-mark">♪</span><span><strong>Melody Notebook</strong><small>Catch the melody. Keep the music.</small></span></a>
+    <button id="libraryToggle" class="icon-button" aria-label="Open saved melodies" title="My melodies">☷</button>
+  </header>
+  <main class="app-shell">
+    <section class="intro-row">
+      <div><p class="eyebrow">A POCKET COMPOSITION BOOK</p><h1>New melody</h1></div>
+      <span id="saveStatus" class="save-status">Not saved yet</span>
+    </section>
+    <section class="panel details-panel" aria-label="Composition details">
+      <label class="field title-field">Title<input id="titleInput" maxlength="80" value="Untitled melody" placeholder="Name this idea"></label>
+      <div class="settings-grid">
+        <label class="field">Key<select id="keySelect"><option value="C">C major</option><option value="G">G major</option><option value="D">D major</option><option value="A">A major</option><option value="F">F major</option><option value="Bb">B♭ major</option><option value="Eb">E♭ major</option><option value="Am">A minor</option><option value="Em">E minor</option><option value="Dm">D minor</option></select></label>
+        <label class="field">Time<select id="meterSelect"><option>4/4</option><option>3/4</option><option>2/4</option><option>6/8</option></select></label>
+        <label class="field">Tempo <span id="tempoValue">90 BPM</span><input id="tempoInput" type="range" min="40" max="200" value="90"></label>
+      </div>
+    </section>
+    <section class="panel composer-panel">
+      <div class="section-heading"><div><p class="eyebrow">YOUR SCORE</p><h2>Tap the staff to add notes</h2></div><span class="hint-pill">Treble clef</span></div>
+      <div class="staff-wrap"><svg id="entryStaff" viewBox="0 0 720 190" role="img" aria-label="Interactive treble clef staff. Tap a position to enter a note."></svg></div>
+      <p class="staff-help">Tap a line or space. Notes are added from left to right. Use Undo to remove the most recently entered note.</p>
+      <div class="tool-row">
+        <div class="tool-group"><span class="tool-label">Duration</span><div class="choice-buttons" id="durationChoices"><button class="choice" data-duration="1" aria-pressed="false" title="Whole note">𝅝</button><button class="choice" data-duration="2" aria-pressed="false" title="Half note">𝅗𝅥</button><button class="choice selected" data-duration="4" aria-pressed="true" title="Quarter note">♩</button><button class="choice" data-duration="8" aria-pressed="false" title="Eighth note">♪</button><button class="choice" data-duration="16" aria-pressed="false" title="Sixteenth note">𝅘𝅥𝅯</button></div></div>
+        <div class="tool-group"><span class="tool-label">Accidental</span><div class="choice-buttons" id="accidentalChoices"><button class="choice selected" data-accidental="" aria-pressed="true">♮</button><button class="choice" data-accidental="#" aria-pressed="false">♯</button><button class="choice" data-accidental="b" aria-pressed="false">♭</button></div></div>
+      </div>
+      <div class="action-row"><button id="undoButton" class="button secondary">↶ Undo</button><button id="clearButton" class="button text-button">Clear notes</button><span class="spacer"></span><button id="playButton" class="button primary">▶ Play melody</button></div>
+      <div id="playbackMessage" class="message" aria-live="polite">Ready when you are.</div>
+    </section>
+    <section class="panel score-panel"><div class="section-heading"><div><p class="eyebrow">STANDARD NOTATION</p><h2>Your melody</h2></div><span id="noteCount" class="count-pill">0 notes</span></div><div id="notation" class="notation" aria-label="Rendered sheet music"><p class="empty-state">Your written melody will appear here.</p></div><div class="score-actions"><button id="abcButton" class="button secondary small">Export ABC</button><button id="xmlButton" class="button secondary small">Export MusicXML</button></div></section>
+    <section class="panel notes-panel"><label class="field">Composer's notes<textarea id="notesInput" rows="2" placeholder="Where did this idea come from? What should you remember?"></textarea></label></section>
+    <section class="bottom-actions"><button id="saveButton" class="button primary">Save melody</button><button id="newButton" class="button secondary">＋ New</button><button id="backupButton" class="button secondary">Backup library</button><label class="button secondary file-button">Restore backup<input id="restoreInput" type="file" accept="application/json,.json"></label></section>
+    <p class="privacy-note">Your melodies are stored in this browser on this device. Export a backup to keep them safe.</p>
+  </main>
+  <dialog id="libraryDialog" class="library-dialog"><div class="dialog-header"><div><p class="eyebrow">YOUR COLLECTION</p><h2>Saved melodies</h2></div><button id="closeLibrary" class="icon-button" aria-label="Close">×</button></div><div id="libraryList" class="library-list"></div></dialog>
+  <footer>Made for musical ideas, wherever they find you.</footer>
+  <script src="https://cdn.jsdelivr.net/npm/abcjs@6.7.2/dist/abcjs-basic-min.min.js" crossorigin="anonymous"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

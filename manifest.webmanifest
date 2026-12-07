@@ -1,0 +1,14 @@
+{
+  "name": "Melody Notebook",
+  "short_name": "Melody Note",
+  "description": "A pocket notebook for capturing melodies in standard music notation.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#edf1f3",
+  "theme_color": "#10243a",
+  "icons": [
+    {"src":"icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
