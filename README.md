@@ -70,3 +70,15 @@ Then visit `http://localhost:8000`.
 ## Libraries and license
 
 abcjs is an open-source music notation and synthesis library. See https://abcjs.net and its MIT license. This project is a small independent interface built around it.
+
+## Security regression checks
+
+The service-worker cache has been advanced to `melody-notebook-v2` so installed clients can fetch the patched application after deployment. The client avoids HTML-string insertion APIs. User-provided composition titles are encoded before being included in ABC text passed to abcjs, and imported melody data is normalized to an allowlist of supported note fields and values.
+
+Run the focused security regression tests from the project root with Node.js 18 or newer:
+
+```bash
+node --test tests/security-rendering.test.js
+```
+
+The test suite checks that raw HTML insertion sinks are absent, hostile title markup is encoded, fallback messages are inserted as text nodes, and malformed imported note data is rejected while valid notes remain accepted.
